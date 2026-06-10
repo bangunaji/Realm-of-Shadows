@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Realm of Shadows</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/style.css">
+  </head>
+  <body>
+    <div id="app">
+      <!-- Loading Screen -->
+      <div id="loading-screen" class="screen active">
+        <h1 class="loading-title">Realm of Shadows</h1>
+        <div class="spinner"></div>
+      </div>
+
+      <!-- Title Screen -->
+      <div id="title-screen" class="screen">
+        <div class="particles-bg"></div>
+        <h1 class="game-title">Realm of Shadows</h1>
+        <p class="subtitle">AI-Powered RPG Adventure</p>
+        <div class="menu-container">
+          <button id="btn-new-game" class="primary-btn">Mulai Petualangan Baru</button>
+          <button id="btn-continue" class="secondary-btn" disabled>Lanjutkan</button>
+        </div>
+      </div>
+
+      <!-- Character Creation Screen -->
+      <div id="create-screen" class="screen">
+        <h2>Pilih Takdirmu</h2>
+        <input type="text" id="char-name" placeholder="Nama Karakter..." class="name-input" maxlength="20" />
+        <div class="class-selection">
+          <!-- Populated by JS -->
+        </div>
+        <button id="btn-start-journey" class="primary-btn" disabled>Memulai Perjalanan</button>
+      </div>
+
+      <!-- Main Game Screen -->
+      <div id="game-screen" class="screen">
+        <header class="game-header">
+          <div class="player-info">
+            <span id="header-name">Player</span>
+            <span id="header-class">Warrior</span>
+            <span id="header-lvl">Lv. 1</span>
+          </div>
+          <div class="quick-stats">
+            <div class="stat-bar-container"><div class="stat-bar hp-bar" id="top-hp"></div><span class="bar-text">HP</span></div>
+            <div class="stat-bar-container"><div class="stat-bar mp-bar" id="top-mp"></div><span class="bar-text">MP</span></div>
+          </div>
+        </header>
+
+        <div class="game-layout">
+          <!-- Side Panel (Stats/Inventory) -->
+          <aside class="side-panel">
+            <div class="panel-section">
+              <h3>Status</h3>
+              <div id="stats-display" class="stats-grid">
+                <!-- Stats populated by JS -->
+              </div>
+            </div>
+            <div class="panel-section">
+              <h3>Equipment</h3>
+              <div id="equip-display">
+                <!-- Equip populated by JS -->
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main Narration Area -->
+          <main class="story-area">
+            <div id="story-history" class="history-container">
+              <!-- Past story segments go here -->
+            </div>
+            
+            <div id="current-story" class="current-narrative">
+              <p class="typewriter-text" id="ai-text"></p>
+            </div>
+            
+            <div class="choices-container" id="choices-box">
+              <!-- Choices populated by JS -->
+            </div>
+          </main>
+        </div>
+      </div>
+
+      <!-- Combat Screen -->
+      <div id="combat-screen" class="screen">
+        <div class="combat-arena">
+          <div class="entity-card player-card">
+            <h3 id="combat-player-name">Player</h3>
+            <div class="stat-bar-container"><div class="stat-bar hp-bar" id="combat-player-hp"></div><span class="bar-text" id="combat-player-hp-txt">100/100</span></div>
+            <div class="stat-bar-container"><div class="stat-bar mp-bar" id="combat-player-mp"></div><span class="bar-text" id="combat-player-mp-txt">50/50</span></div>
+          </div>
+          
+          <div class="vs-badge">VS</div>
+          
+          <div class="entity-card enemy-card">
+            <h3 id="combat-enemy-name">Monster</h3>
+            <div class="stat-bar-container"><div class="stat-bar enemy-hp-bar" id="combat-enemy-hp"></div><span class="bar-text" id="combat-enemy-hp-txt">?/?</span></div>
+          </div>
+        </div>
+        
+        <div class="combat-actions" id="combat-skills">
+          <!-- Skills populated by JS -->
+        </div>
+        
+        <div class="combat-log" id="battle-log">
+          <!-- Battle events go here -->
+        </div>
+      </div>
+
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
