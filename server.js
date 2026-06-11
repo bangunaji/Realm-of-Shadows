@@ -49,6 +49,12 @@ app.post('/api/chat', async (req, res) => {
     }
 });
 
-app.listen(port, () => {
-    console.log(`Proxy server running on http://localhost:${port}`);
-});
+// Hanya jalankan server secara manual jika tidak berada di environment Vercel
+if (process.env.NODE_ENV !== 'production') {
+    app.listen(port, () => {
+        console.log(`Proxy server running on http://localhost:${port}`);
+    });
+}
+
+// Export app untuk Vercel Serverless Function
+export default app;
